@@ -1202,6 +1202,115 @@ nav.main-nav a:hover {
   color: var(--ink-soft);
 }
 
+/* ---------- About banner ---------- */
+.about-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4vw, 56px);
+  margin-bottom: 36px;
+}
+
+/* logo in a framed block with ochre corner ticks */
+.about-brand-frame {
+  position: relative;
+  padding: clamp(14px, 2vw, 26px);
+  background: #F8F6F0;
+  border: var(--line);
+  flex-shrink: 0;
+}
+.about-brand-frame::before,
+.about-brand-frame::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ochre);
+}
+.about-brand-frame::before {
+  top: -7px; left: -7px;
+  border-right: 0; border-bottom: 0;
+}
+.about-brand-frame::after {
+  bottom: -7px; right: -7px;
+  border-left: 0; border-top: 0;
+}
+
+.about-brand-logo {
+  display: block;
+  width: clamp(80px, 12vw, 160px);
+  height: auto;
+  object-fit: contain;
+}
+
+.about-brand-text {
+  text-align: left;
+}
+
+.about-brand-name {
+  font-family: var(--serif);
+  font-size: clamp(44px, 8vw, 112px);
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.about-brand-name em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ochre);
+}
+
+.about-brand-sub {
+  font-family: var(--mono);
+  font-size: clamp(11px, 1.3vw, 16px);
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: clamp(10px, 1.4vw, 18px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.about-brand-sub::before {
+  content: "";
+  width: clamp(28px, 4vw, 56px);
+  height: 1px;
+  background: var(--ochre);
+}
+
+/* divider with a small diamond */
+.about-brand-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 auto 72px;
+  max-width: 520px;
+}
+.about-brand-divider::before,
+.about-brand-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.about-brand-divider span {
+  width: 8px;
+  height: 8px;
+  background: var(--ochre);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 640px) {
+  .about-brand {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .about-brand-text { text-align: center; }
+  .about-brand-sub { justify-content: center; }
+  .about-brand-divider { margin-bottom: 48px; }
+}
+
 .link-arrow {
   display: inline-flex;
   align-items: center;
@@ -1791,6 +1900,73 @@ footer.site-footer {
 @media (max-width:560px) {
   .footer-top {
     grid-template-columns: 1fr;
+  }
+}
+
+
+/* Footer affiliations: approved-by + partner logos */
+.footer-affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 80px;
+  padding: 24px 0 28px;
+  border-top: 1px solid rgba(251, 249, 244, 0.12);
+}
+
+.footer-affiliations h5 {
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.affil-group {
+  text-align: center;
+}
+
+.affil-group + .affil-group {
+  border-left: 1px solid rgba(251, 249, 244, 0.18);
+  padding-left: 80px;
+}
+
+.affil-logos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.affil-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  height: 56px;
+}
+
+.affil-logo img {
+  height: 100%;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width:560px) {
+  .footer-affiliations {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .affil-group + .affil-group {
+    border-left: 0;
+    padding-left: 0;
   }
 }
 
