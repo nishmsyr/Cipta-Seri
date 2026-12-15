@@ -138,9 +138,11 @@ const TRANSLATIONS = {
     'gp.filter.all': 'All Projects',
     'gp.filter.reno': 'Renovation',
     'gp.filter.interior': 'Interior Designs',
+    'gp.filter.cabinetry': 'Cabinetry',
 
     'gp.tag.reno': 'Renovation',
     'gp.tag.interior': 'Interior Designs',
+    'gp.tag.cabinetry': 'Cabinetry',
 
     'gp.cap.1': 'Bedroom Dressing Table',
     'gp.cap.2': 'Facade Upgrade',
@@ -154,6 +156,11 @@ const TRANSLATIONS = {
     'gp.cap.10': 'Full Construction',
     'gp.cap.11': 'Curtain Installation',
     'gp.cap.12': 'Painting Interior Walls',
+    'gp.cap.13': 'L-Shaped Kitchen Cabinet',
+    'gp.cap.14': 'Modern Dark Kitchen Cabinetry',
+    'gp.cap.15': 'Walnut Kitchen & Open Shelving',
+    'gp.cap.16': 'Built-In Oven & Island Cabinetry',
+    'gp.cap.17': 'Built-In Wardrobe & Bedroom Set',
 
     'gp.cta.h2': "Inspired by what you see? Let's plan yours.",
     'gp.cta.btn': 'Start a Project',
@@ -347,9 +354,12 @@ const TRANSLATIONS = {
     'gp.filter.all': 'Semua Projek',
     'gp.filter.reno': 'Ubah Suai',
     'gp.filter.interior': 'Reka Bentuk Dalaman',
+    'gp.filter.cabinetry': 'Kabinet',
 
     'gp.tag.cab': 'Kabinet & Langsir',
     'gp.tag.reno': 'Ubah Suai',
+    'gp.tag.interior': 'Reka Bentuk Dalaman',
+    'gp.tag.cabinetry': 'Kabinet',
     'gp.tag.const': 'Pembinaan Rumah',
     'gp.tag.paint': 'Pengecatan & M&E',
 
@@ -364,6 +374,12 @@ const TRANSLATIONS = {
     'gp.cap.9': 'Pembinaan Balkoni',
     'gp.cap.10': 'Pembinaan Menyeluruh',
     'gp.cap.11': 'Pemasangan Langsir',
+    'gp.cap.12': 'Mengecat Dinding Dalaman',
+    'gp.cap.13': 'Kabinet Dapur Bentuk-L',
+    'gp.cap.14': 'Kabinet Dapur Moden Gelap',
+    'gp.cap.15': 'Kabinet Dapur Walnut & Rak Terbuka',
+    'gp.cap.16': 'Kabinet Ketuhar Terbina & Pulau Dapur',
+    'gp.cap.17': 'Almari Pakaian & Set Bilik Tidur',
 
     'gp.cta.h2': 'Tergamit dengan hasil kerja kami? Mari rancang ruang anda.',
     'gp.cta.btn': 'Mulakan Projek',
