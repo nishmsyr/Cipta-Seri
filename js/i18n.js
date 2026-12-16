@@ -14,8 +14,8 @@ const TRANSLATIONS = {
 
     // Hero
     'hero.tag': 'KLANG, SELANGOR - HOUSE CONSTRUCTION & RENOVATION',
-    'hero.h1': 'We design it,<br>we build it, <em>we perfect it.</em>',
-    'hero.lede': 'Cipta Seri Resources manages your project from the initial sketch to the final handover. We specialize in house construction, renovations, custom cabinetry, curtains, and utility works—delivering a seamless experience under one roof.',
+    'hero.h1': '<em>CONTACT</em> US',
+    'hero.lede': 'Tell us more about your project, and our team will manage it from initial sketches to final handover. Our expertise spans renovation, interior designs, and custom cabinetry under one roof.',
     'hero.cta1': 'Request a Quote',
     'hero.cta2': 'Explore Our Services',
 
@@ -267,7 +267,7 @@ const TRANSLATIONS = {
 
     // Hero
     'hero.tag': 'KLANG, SELANGOR - PEMBINAAN & UBAH SUAI RUMAH',
-    'hero.h1': 'Kami reka,<br>kami bina, <em>kami sempurnakan.</em>',
+    'hero.h1': '<em>HUBUNGI</em> KAMI',
     'hero.lede': 'Cipta Seri Resources menguruskan projek anda dari lakaran awal hingga penyerahan kunci. Kepakaran kami merangkumi pembinaan rumah, ubah suai, kabinet tempahan khas, langsir, dan kerja utiliti—semuanya di bawah satu bumbung.',
     'hero.cta1': 'Minta Sebut Harga',
     'hero.cta2': 'Terokai Perkhidmatan Kami',
