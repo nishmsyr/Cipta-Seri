@@ -14,8 +14,8 @@ const TRANSLATIONS = {
 
     // Hero
     'hero.tag': 'KLANG, SELANGOR - HOUSE CONSTRUCTION & RENOVATION',
-    'hero.h1': '<em>CONTACT</em> US',
-    'hero.lede': 'Tell us more about your project, and our team will manage it from initial sketches to final handover. Our expertise spans renovation, interior designs, and custom cabinetry under one roof.',
+    'hero.h1': '<em>ABOUT</em> US',
+    'hero.lede': 'At Cipta Seri, we believe that interior design is about more than just aesthetics—it is about how a space makes you feel. We approach each project as a carefully curated composition of light, form, and functionality, where clarity meets quiet beauty.',
     'hero.cta1': 'Request a Quote',
     'hero.cta2': 'Explore Our Services',
 
@@ -26,9 +26,9 @@ const TRANSLATIONS = {
     'stat.clients': 'Returning Clients',
 
     // About
-    'about.eyebrow': 'About Us',
-    'about.h2': '<em>P</em>URPOSE-DRIVEN<br>DESIGN',
-    'about.p': "At Cipta Seri, we believe that interior design is about more than just aesthetics—it's about how a space makes you feel. We approach each project as a carefully curated composition of light, form, and functionality, where clarity meets quiet beauty.",
+    'about.eyebrow': 'Cipta Seri Resources',
+    'about.h2': '<em>CONTACT</em> US',
+    'about.p': "Tell us more about your project, and our team will manage it from initial sketches to final handover. Our expertise spans renovation, interior designs, and custom cabinetry under one roof.",
     'about.link': 'LEARN MORE',
 
     // Services Teaser
