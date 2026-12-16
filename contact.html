@@ -99,18 +99,29 @@
                 <a href="https://wa.me/601158717974" aria-label="WhatsApp" style="border-color: transparent"><img src="images/whatsapp-logo.png"></a>
               </div>
 
-              <div class="contact-flip-trigger" id="flip-to-partner">
-                <button class="flip-btn" aria-label="View HiHome Development — Strategic Partner">OUR PARTNER &rarr;</button>
+              <div class="contact-partner-picker">
+                <button class="contact-partner-option" type="button" data-partner-select="hihome"
+                  aria-label="View HiHome Development partner details">
+                  <img src="images/HiHome%20Logo.png" alt="">
+                </button>
+                <button class="contact-partner-option" type="button" data-partner-select="nuralegacy"
+                  aria-label="View NuraLegacy partner details">
+                  <img src="images/nuralogo.jpeg" alt="">
+                </button>
+                <span>Our Partner</span>
               </div>
             </div>
             <!-- END FRONT -->
 
             <!-- BACK: HiHome Development -->
-            <div class="contact-flip-back contact-info">
+            <div class="contact-flip-back contact-info" data-partner="hihome">
               <div class="eyebrow">Strategic Partner</div>
 
               <!-- Brand header: logo + company name side-by-side -->
               <div class="contact-flip-brand">
+                <div class="contact-flip-logo">
+                  <img src="images/HiHome%20Logo.png" alt="HiHome Development logo">
+                </div>
                 <div class="contact-flip-company">
                   <h3>HiHome Development</h3>
                   <span class="contact-flip-subtitle">Strategic Partner</span>
@@ -153,8 +164,59 @@
                 <a href="https://www.tiktok.com/@hihome.development?_r=1&_t=ZS-99Wq6qGvSxM" target="_blank" rel="noopener noreferrer" aria-label="TikTok" style="border-color: transparent"><img src="images/tik-tok.png"></a>
               </div>
 
-              <div class="contact-flip-trigger" id="flip-to-cipta">
-                <button class="flip-btn" aria-label="Back to Cipta Seri Resources">&larr; BACK TO CIPTA SERI</button>
+              <div class="contact-flip-trigger">
+                <button class="flip-btn" type="button" data-return-to-contact aria-label="Back to Cipta Seri Resources">&larr; BACK TO CIPTA SERI</button>
+              </div>
+            </div>
+            <!-- END BACK -->
+
+            <!-- BACK: NuraLegacy -->
+            <div class="contact-flip-back contact-info" data-partner="nuralegacy">
+              <div class="eyebrow">Strategic Partner</div>
+
+              <div class="contact-flip-brand">
+                <div class="contact-flip-logo">
+                  <img src="images/nuralogo.jpeg" alt="NuraLegacy logo">
+                </div>
+                <div class="contact-flip-company">
+                  <h3>NuraLegacy</h3>
+                  <span class="contact-flip-subtitle">Strategic Partner</span>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <span class="ico"><img src="images/email-gold.png" width="25" height="25" alt="Email"></span>
+                <div>
+                  <h5>Email Address</h5>
+                  <p><a href="mailto:nuracravesnh@gmail.com"
+                      style="text-decoration:underline; color:inherit;">nuracravesnh@gmail.com</a></p>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="ico"><img src="images/phone-gold.png" width="25" height="25" alt="Phone"></span>
+                <div>
+                  <h5>Phone Number</h5>
+                  <p><a href="tel:+60122745266" style="text-decoration:underline; color:inherit;">012-2745266</a></p>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="ico"><img src="images/whatsapp-gold.png" width="20" height="20" alt="WhatsApp"></span>
+                <div>
+                  <h5>WhatsApp</h5>
+                  <p><a href="https://wa.me/60122745266" target="_blank" rel="noopener noreferrer"
+                      style="text-decoration:underline; color:inherit;">012-2745266</a></p>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="ico"><img src="images/office-gold.png" width="25" height="25" alt="Address"></span>
+                <div>
+                  <h5>Office Location</h5>
+                  <p>Lot 6599, Jalan Kampung Delek Kiri,<br>41250 Klang, Selangor, Malaysia</p>
+                </div>
+              </div>
+
+              <div class="contact-flip-trigger">
+                <button class="flip-btn" type="button" data-return-to-contact aria-label="Back to Cipta Seri Resources">&larr; BACK TO CIPTA SERI</button>
               </div>
             </div>
             <!-- END BACK -->
@@ -363,11 +425,18 @@
   <script>
     (function () {
       var card = document.getElementById('contact-flip-card');
-      var toPartner = document.getElementById('flip-to-partner');
-      var toCipta   = document.getElementById('flip-to-cipta');
-      if (!card || !toPartner || !toCipta) return;
-      toPartner.addEventListener('click', function () { card.classList.add('is-flipped'); });
-      toCipta.addEventListener('click',   function () { card.classList.remove('is-flipped'); });
+      if (!card) return;
+      card.querySelectorAll('[data-partner-select]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          card.classList.remove('is-flipped-hihome', 'is-flipped-nuralegacy');
+          card.classList.add('is-flipped-' + button.getAttribute('data-partner-select'));
+        });
+      });
+      card.querySelectorAll('[data-return-to-contact]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          card.classList.remove('is-flipped-hihome', 'is-flipped-nuralegacy');
+        });
+      });
     })();
   </script>
 </body>
