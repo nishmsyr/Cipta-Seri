@@ -2101,7 +2101,7 @@ textarea:focus-visible {
 /* The outer wrapper takes the same grid cell as .contact-info did */
 .contact-flip-card {
   position: relative;
-  perspective: 1200px;
+  overflow: hidden; /* stops the sliding text from spilling outside the card */
 }
 
 .contact-flip-inner {
@@ -2109,39 +2109,76 @@ textarea:focus-visible {
   grid-template-columns: 1fr;
   position: relative;
   width: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.contact-flip-card.is-flipped-hihome .contact-flip-inner,
-.contact-flip-card.is-flipped-nuralegacy .contact-flip-inner {
-  transform: rotateY(180deg);
-}
-
-/* Both faces share the .contact-info base styles for consistent sizing */
 .contact-flip-front,
 .contact-flip-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.5s;
 }
 
-/* Front sits at default (0deg) */
+/* Front: visible, in place */
 .contact-flip-front {
-  position: relative;
-  z-index: 1;
-  grid-area: 1 / 1;
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
 }
 
+/* Partner panels: hidden, waiting on the right */
 .contact-flip-back {
-  grid-area: 1 / 1;
-  transform: rotateY(180deg);
+  opacity: 0;
   visibility: hidden;
+  pointer-events: none;
+  transform: translateX(40px);
 }
 
+/* Front slides out to the left */
+.contact-flip-card.is-flipped-hihome .contact-flip-front,
+.contact-flip-card.is-flipped-nuralegacy .contact-flip-front {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-40px);
+}
+
+/* Matching partner slides in from the right */
 .contact-flip-card.is-flipped-hihome .contact-flip-back[data-partner="hihome"],
 .contact-flip-card.is-flipped-nuralegacy .contact-flip-back[data-partner="nuralegacy"] {
+  opacity: 1;
   visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
 }
+
+/* Each row of text follows slightly after the one above it */
+.contact-flip-back .info-row,
+.contact-flip-back .social-row,
+.contact-flip-back .contact-flip-trigger {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-flip-card.is-flipped-hihome .contact-flip-back[data-partner="hihome"] .info-row,
+.contact-flip-card.is-flipped-hihome .contact-flip-back[data-partner="hihome"] .social-row,
+.contact-flip-card.is-flipped-hihome .contact-flip-back[data-partner="hihome"] .contact-flip-trigger,
+.contact-flip-card.is-flipped-nuralegacy .contact-flip-back[data-partner="nuralegacy"] .info-row,
+.contact-flip-card.is-flipped-nuralegacy .contact-flip-back[data-partner="nuralegacy"] .social-row,
+.contact-flip-card.is-flipped-nuralegacy .contact-flip-back[data-partner="nuralegacy"] .contact-flip-trigger {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays (only apply while showing, so hiding is instant) */
+.contact-flip-card[class*="is-flipped"] .contact-flip-back .info-row:nth-of-type(1) { transition-delay: 0.10s; }
+.contact-flip-card[class*="is-flipped"] .contact-flip-back .info-row:nth-of-type(2) { transition-delay: 0.16s; }
+.contact-flip-card[class*="is-flipped"] .contact-flip-back .info-row:nth-of-type(3) { transition-delay: 0.22s; }
+.contact-flip-card[class*="is-flipped"] .contact-flip-back .info-row:nth-of-type(4) { transition-delay: 0.28s; }
+.contact-flip-card[class*="is-flipped"] .contact-flip-back .social-row            { transition-delay: 0.34s; }
+.contact-flip-card[class*="is-flipped"] .contact-flip-back .contact-flip-trigger  { transition-delay: 0.40s; }
 
 /* ---- Brand header: logo left + company name right ---- */
 .contact-flip-brand {
