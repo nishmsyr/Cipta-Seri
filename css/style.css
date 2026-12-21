@@ -2141,6 +2141,10 @@ textarea:focus-visible {
   visibility: visible;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* ---- Brand header: logo left + company name right ---- */
 .contact-flip-brand {
   display: flex;
