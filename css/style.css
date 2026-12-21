@@ -2315,3 +2315,7 @@ textarea:focus-visible {
 .contact-flip-back .info-row p {
   font-size: 13.5px;
 }
+
+[hidden] {
+  display: none !important;
+}
