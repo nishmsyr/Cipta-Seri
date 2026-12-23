@@ -2158,19 +2158,22 @@ textarea:focus-visible {
 
 /* Partner panels: hidden, waiting on the right */
 .contact-flip-back {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateX(40px);
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-flip-back .contact-flip-trigger {
+  margin-top: auto;     /* pushes it to the bottom of the card */
+  padding-top: 28px;
 }
 
 /* Front slides out to the left */
-.contact-flip-card.is-flipped-hihome .contact-flip-front,
-.contact-flip-card.is-flipped-nuralegacy .contact-flip-front {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateX(-40px);
+.contact-flip-card.is-flipped-hihome .contact-flip-back[data-partner="hihome"],
+.contact-flip-card.is-flipped-nuralegacy .contact-flip-back[data-partner="nuralegacy"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;      /* makes the button clickable */
+  transform: translateX(0);  /* removes the 40px offset */
 }
 
 /* Matching partner slides in from the right */
